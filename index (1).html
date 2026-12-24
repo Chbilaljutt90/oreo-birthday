@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>A little surprise for Oreo 🍪💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gluten:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- Floating hearts, butterflies and stars (filled by script.js) -->
+  <div id="sky" aria-hidden="true"></div>
+  <!-- Confetti and fireworks are drawn here -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ===== 1. WELCOME ===== -->
+  <section id="welcome">
+    <h1 class="welcome-title" data-bounce>Hey Oreo! 🍪💕</h1>
+    <p class="welcome-sub">Someone has a little surprise for you...</p>
+    <div class="gift" id="welcomeGift" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="lid"><span class="bow"></span></div>
+      <div class="box"></div>
+    </div>
+    <button class="btn" id="openBtn" type="button">Open Your Surprise 🎁</button>
+    <fieldset class="music-choice">
+      <legend>Music</legend>
+      <label><input type="radio" name="music" value="default" checked> Default song</label>
+      <label><input type="radio" name="music" value="upload"> Upload your song</label>
+      <label><input type="radio" name="music" value="none"> No music</label>
+      <input type="file" id="songFile" accept=".mp3,audio/mpeg" aria-label="Choose an MP3" hidden>
+      <small>Starts when they tap the gift. MP3, up to 10 MB.</small>
+      <small id="songError" role="alert"></small>
+    </fieldset>
+  </section>
+
+  <main id="main" hidden>
+
+    <!-- ===== 2. CELEBRATION: one button lights up the room step by step ===== -->
+    <section id="party" class="screen dark">
+      <div class="lights" aria-hidden="true"></div>
+      <div class="bunting" aria-hidden="true"></div>
+      <div class="balloons" aria-hidden="true"></div>
+      <div class="sticker top" data-img="images/sticker-top.png" data-emoji="🎀"></div>
+      <h2 class="big-title">Happy Birthday, Oreeha! 🎂</h2>
+      <p class="hand">A tiny celebration page made with lots of love.</p>
+      <p class="typed" id="typed" data-text="To my favorite human, my partner in random conversations, endless laughs, and unforgettable memories. Today is all about YOU! ❤️"></p>
+      <div class="sticker bottom" data-img="images/sticker-bottom.png" data-emoji="🍪"></div>
+      <button class="btn" id="stepBtn" type="button">Turn on the lights</button>
+    </section>
+
+    <!-- ===== 3. CUT THE CAKE ===== -->
+    <section id="cakeTime" class="screen">
+      <p class="hand">Slice it in two</p>
+      <h2>Cake Time</h2>
+      <p>Cut the cake and make a wish</p>
+      <p><strong>Drag down the dotted line to cut it</strong></p>
+      <button type="button" id="cutCake" aria-label="Cut the cake">
+        <span class="half left"><span class="cake-slot"></span></span>
+        <span class="half right"><span class="cake-slot"></span></span>
+        <span class="cutline"></span>
+      </button>
+      <p id="tapHint">Or just tap the cake.</p>
+      <div class="progress">
+        <label for="cutBar">Cut Progress</label>
+        <progress id="cutBar" max="100" value="0"></progress>
+        <span id="cheer" aria-live="polite"></span>
+      </div>
+      <div id="afterCut" aria-live="polite" hidden>
+        <p class="hand">Cake Cut!</p>
+        <h2>Now make your birthday wish</h2>
+        <a class="btn" href="#wish">Make A Wish</a>
+      </div>
+    </section>
+
+    <!-- ===== 4. MAKE A WISH ===== -->
+    <section id="wish" class="screen">
+      <p class="hand">Make A Wish</p>
+      <div class="scene" id="scene1" data-img="images/wish1.jpg" data-emoji="🕯️"></div>
+      <div class="scene" id="scene2" data-img="images/wish2.jpg" data-emoji="🌠" hidden></div>
+      <h2>Close your eyes and make a wish</h2>
+      <button class="btn" id="wishBtn" type="button">I Made My Wish</button>
+    </section>
+
+    <!-- ===== 5. WISH CARDS ===== -->
+    <section id="wishes">
+      <h2 class="reveal">Wish cards</h2>
+      <p class="lead reveal">Tap each card, then open your letter.</p>
+      <div class="cards" id="wishCards"></div>
+      <button class="btn" id="letterBtn" type="button">Your letter 💌</button>
+    </section>
+
+    <!-- ===== 4. MEMORIES (photos are set in script.js) ===== -->
+    <section id="memories">
+      <h2 class="reveal">Our Memories 📸</h2>
+      <p class="lead reveal">Tap a photo to see it bigger.</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- ===== 5. REASONS ===== -->
+    <section id="reasons">
+      <h2 class="reveal">Reasons Why Oreo Is Special</h2>
+      <p class="lead reveal">Tap a cookie card to flip it.</p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <!-- ===== 6. SURPRISE GIFT ===== -->
+    <section id="surprise">
+      <h2 class="reveal">One more gift for you 🎁</h2>
+      <button class="gift big" id="surpriseGift" type="button" aria-label="Open the surprise gift">
+        <span class="glow"></span>
+        <span class="lid"><span class="bow"></span></span>
+        <span class="box"></span>
+      </button>
+      <p class="lead" id="giftHint">Go on, tap the box.</p>
+      <p class="secret" id="secret" aria-live="polite" hidden>Surprise Oreo! You are one of the most special people in my life. Never forget that! ❤️</p>
+    </section>
+
+    <!-- ===== 7. FINALE ===== -->
+    <section id="finale" class="screen fireworks-zone">
+      <div class="cake-slot"></div>
+      <h2 class="big-title">Keep Smiling, Oreo! 🍪❤️</h2>
+      <p class="reveal">May this new chapter bring you endless happiness, beautiful surprises, and everything your heart wishes for.</p>
+      <p class="hand reveal">You deserve the world!</p>
+      <p class="once reveal">HAPPY BIRTHDAY ONCE AGAIN, OREEHA! 🎂💕</p>
+      <button class="btn" id="smileBtn" type="button">Send Me A Smile 😊</button>
+      <p id="smileNote" aria-live="polite"></p>
+      <button class="link" id="replayBtn" type="button">Start again</button>
+    </section>
+  </main>
+
+  <!-- ===== LETTER POP-UP ===== -->
+  <div id="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle" hidden>
+    <h2 id="letterTitle">Something I Want You To Know 💌</h2>
+    <article class="paper">
+        <p class="date">Written for your birthday</p>
+        <p class="hand reveal">Dear Oreo,</p>
+        <p class="reveal">I don't know how to explain how special you are, but I'm genuinely lucky to have a friend like you. Thank you for all the random talks, silly moments, laughs, and memories.</p>
+        <p class="reveal">You deserve all the happiness, success, peace, and beautiful things life has to offer.</p>
+        <p class="reveal">Never stop smiling, never change that beautiful personality, and always remember that you are someone special.</p>
+        <p class="reveal">Stay crazy, stay happy, and keep being the amazing Oreo that you are!</p>
+        <p class="hand reveal">Once again, Happy Birthday, Oreeha! ❤️</p>
+      </article>
+    <div class="row">
+      <button class="btn soft" id="closeLetter" type="button">Back to the cards</button>
+      <button class="btn" id="nextBtn" type="button">Next</button>
+    </div>
+  </div>
+
+  <!-- ===== MUSIC PLAYER: put your song next to this file as music.mp3 ===== -->
+  <div class="player">
+    <button id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">▶</button>
+    <span id="musicLabel">Birthday music 🎵</span>
+    <audio id="song" src="music.mp3" loop preload="none"></audio>
+  </div>
+
+  <!-- ===== PHOTO VIEWER ===== -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lb-close" type="button" aria-label="Close">✕</button>
+    <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-next" type="button" aria-label="Next photo">›</button>
+  </div>
+
+  <noscript><p style="padding:24px;text-align:center">Please turn on JavaScript to open your surprise, Oreo!</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
