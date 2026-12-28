@@ -332,7 +332,7 @@ $('#smileBtn').onclick = () => {
 $('#replayBtn').onclick = () => { scrollTo({ top: 0, behavior: 'instant' }); location.reload(); };
 
 /* ========= Music: music/birthday-music.mp3 (a built-in music box plays if it is missing) ========= */
-const SONG_PATH = 'music/birthday-music.mp3';
+const SONG_PATH = 'Happy%20Birthday.mp3';
 const song = $('#song'), playBtn = $('#playBtn'), pauseBtn = $('#pauseBtn'), volume = $('#volume');
 let playing = false, audioCtx, boxTimer, boxVolume;
 // Happy Birthday melody as [frequency in Hz, beats]
