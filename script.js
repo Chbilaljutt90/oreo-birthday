@@ -419,8 +419,7 @@ $('#songFile').onchange = e => {
 /* ========= Countdown + time lock =========
    This is a surprise gate, not security: anyone who reads the code can get past it.
    Your own preview links:  ?preview  skips the lock,  ?preview=unlock  unlocks after 10 seconds. */
-const preview = new URLSearchParams(location.search).get('preview');
-const unlockAt = preview === 'unlock' ? Date.now() + 10000 : preview !== null ? 0 : BIRTHDAY;
+const unlockAt = BIRTHDAY;
 let countdownTimer;
 
 function paintCountdown(seconds) {
