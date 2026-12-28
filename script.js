@@ -1,7 +1,3 @@
-/* 🧪 TEST MODE: change true to false before you share the website.
-   false = no test button and no ?test or ?preview links. */
-const TEST_MODE = true;
-
 /* =========================================================
    ✏️ EDIT HERE: photos, captions, card notes, WhatsApp number
    ========================================================= */
@@ -332,7 +328,7 @@ $('#smileBtn').onclick = () => {
 $('#replayBtn').onclick = () => { scrollTo({ top: 0, behavior: 'instant' }); location.reload(); };
 
 /* ========= Music: music/birthday-music.mp3 (a built-in music box plays if it is missing) ========= */
-const SONG_PATH = 'Happy%20Birthday.mp3';
+const SONG_PATH = 'music/birthday-music.mp3';
 const song = $('#song'), playBtn = $('#playBtn'), pauseBtn = $('#pauseBtn'), volume = $('#volume');
 let playing = false, audioCtx, boxTimer, boxVolume;
 // Happy Birthday melody as [frequency in Hz, beats]
@@ -422,10 +418,8 @@ $('#songFile').onchange = e => {
 
 /* ========= Countdown + time lock =========
    This is a surprise gate, not security: anyone who reads the code can get past it.
-   While TEST_MODE is true:  ?test  shows the test button,  ?preview  skips the lock,
-   ?preview=unlock  unlocks after 10 seconds. */
-const params = new URLSearchParams(location.search);
-const preview = TEST_MODE ? params.get('preview') : null;
+   Your own preview links:  ?preview  skips the lock,  ?preview=unlock  unlocks after 10 seconds. */
+const preview = new URLSearchParams(location.search).get('preview');
 const unlockAt = preview === 'unlock' ? Date.now() + 10000 : preview !== null ? 0 : BIRTHDAY;
 let countdownTimer;
 
@@ -480,14 +474,3 @@ firstCheck = false;
 // Phones pause timers in the background, so check again as soon as she comes back
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 addEventListener('pageshow', tick);
-
-/* ========= Test button (only on a ?test link, or when opened as a file on your computer) ========= */
-if (TEST_MODE && (params.has('test') || location.protocol === 'file:') && document.body.classList.contains('gated')) {
-  $('#testBtn').hidden = false;
-  $('#testBtn').onclick = () => {
-    document.body.classList.remove('gated');
-    $('#lock').hidden = true;
-    $('#relockBtn').hidden = false;
-  };
-  $('#relockBtn').onclick = () => location.reload();
-}
