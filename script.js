@@ -1,14 +1,17 @@
 /* =========================================================
    ✏️ EDIT HERE: photos, captions, card notes, WhatsApp number
    ========================================================= */
+// Photos live in the images folder: images/oreo1.jpg ... images/oreo6.jpg
 const PHOTOS = [
-  { src: 'images/photo1.jpg', caption: 'Oreo being Oreo 🍪' },
-  { src: 'images/photo2.jpg', caption: 'Laughing for no reason 😂' },
-  { src: 'images/photo3.jpg', caption: 'Professional yappers 💬' },
-  { src: 'images/photo4.jpg', caption: 'That smile though ✨' },
-  { src: 'images/photo5.jpg', caption: 'Partners in nonsense 🫶' },
-  { src: 'images/photo6.jpg', caption: 'Many more to come 🎀' },
+  { name: 'oreo1', caption: 'Oreo being Oreo 🍪' },
+  { name: 'oreo2', caption: 'Laughing for no reason 😂' },
+  { name: 'oreo3', caption: 'Professional yappers 💬' },
+  { name: 'oreo4', caption: 'That smile though ✨' },
+  { name: 'oreo5', caption: 'Partners in nonsense 🫶' },
+  { name: 'oreo6', caption: 'Many more to come 🎀' },
 ];
+// Midnight at the start of 30 December 2026, Pakistan time (UTC+5)
+const BIRTHDAY = new Date('2026-12-30T00:00:00+05:00').getTime();
 const WISHES = [
   ['🌸', 'Happiness', 'I hope this year gives you reasons to laugh every single day.'],
   ['🌟', 'Success', 'May everything you are working for find its way to you.'],
@@ -120,7 +123,19 @@ const zoneWatcher = new IntersectionObserver(entries => entries.forEach(e => {
 /* ========= Photo gallery ========= */
 // Shown until you add a real picture with the same file name
 const placeholder = n => 'data:image/svg+xml,' + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="${['#ffc8dd', '#d9c8ff', '#ffe8cc'][n % 3]}"/><text x="300" y="290" font-size="110" text-anchor="middle">📸</text><text x="300" y="380" font-size="34" font-family="sans-serif" fill="#4a2f5e" text-anchor="middle">Add photo${n + 1}.jpg</text></svg>`);
+  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="${['#ffc8dd', '#d9c8ff', '#ffe8cc'][n % 3]}"/><rect x="40" y="40" width="520" height="520" rx="36" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="20 18"/><text x="300" y="285" font-size="120" text-anchor="middle">🍪</text><text x="300" y="380" font-size="40" font-family="sans-serif" fill="#4a2f5e" text-anchor="middle">A memory goes here</text><text x="300" y="440" font-size="30" font-family="sans-serif" fill="#4a2f5e" text-anchor="middle">images/oreo${n + 1}.jpg</text></svg>`);
+
+// Tries common file types, then the older photo1 names, then the placeholder
+function loadPhoto(img, name, i) {
+  const tries = [name, `photo${i + 1}`].flatMap(base =>
+    ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'].map(ext => `images/${base}.${ext}`));
+  const next = () => {
+    if (tries.length) img.src = tries.shift();
+    else { img.onerror = null; img.src = placeholder(i); }
+  };
+  img.onerror = next;
+  next();
+}
 
 PHOTOS.forEach((photo, i) => {
   const b = document.createElement('button');
@@ -128,8 +143,7 @@ PHOTOS.forEach((photo, i) => {
   b.style.setProperty('--tilt', (i % 2 ? 3 : -3) + 'deg');
   const img = new Image();
   img.alt = photo.caption;
-  img.onerror = () => { img.onerror = null; img.src = placeholder(i); };
-  img.src = photo.src;
+  loadPhoto(img, photo.name, i);
   const cap = document.createElement('span');
   cap.textContent = photo.caption;
   b.append(img, cap);
@@ -211,7 +225,6 @@ $('#openBtn').onclick = function () {
     document.querySelectorAll('.reveal').forEach(el => revealer.observe(el));
     zoneWatcher.observe($('#finale'));
   }, 2000);
-  if (musicChoice() !== 'none') startMusic();   // must happen inside the tap
 };
 $('#welcomeGift').onclick = () => $('#openBtn').click();
 
@@ -235,7 +248,7 @@ for (let i = 0; i < 18; i++) {
 }
 const STEPS = [
   ['Turn on the lights', () => { $('#party').classList.remove('dark'); typeMessage(); }],
-  ['Set the mood', () => { $('#party').classList.add('mood'); if (musicChoice() !== 'none') startMusic(); }],
+  ['Set the mood', () => { $('#party').classList.add('mood'); }],
   ['Decorate the room', () => { $('#party').classList.add('decorated'); burst(innerWidth / 2, innerHeight * .3, 100); }],
   ['Release the balloons', () => { $('#party').classList.add('flying'); zoneWatcher.observe($('#party')); }],
   ['Cut the cake', () => $('#cakeTime').scrollIntoView()],
@@ -314,9 +327,10 @@ $('#smileBtn').onclick = () => {
 };
 $('#replayBtn').onclick = () => { scrollTo({ top: 0, behavior: 'instant' }); location.reload(); };
 
-/* ========= Music: music.mp3, or a built-in music box if it is missing ========= */
-const song = $('#song'), musicBtn = $('#musicBtn');
-let playing = false, audioCtx, boxTimer;
+/* ========= Music: music/birthday-music.mp3 (a built-in music box plays if it is missing) ========= */
+const SONG_PATH = 'music/birthday-music.mp3';
+const song = $('#song'), playBtn = $('#playBtn'), pauseBtn = $('#pauseBtn'), volume = $('#volume');
+let playing = false, audioCtx, boxTimer, boxVolume;
 // Happy Birthday melody as [frequency in Hz, beats]
 const G = 392, A = 440, B = 494, C = 523, D = 587, E = 659, F = 698, G2 = 784;
 const TUNE = [[G,.75],[G,.25],[A,1],[G,1],[C,1],[B,2],[G,.75],[G,.25],[A,1],[G,1],[D,1],[C,2],
@@ -328,7 +342,7 @@ function musicBox() {
     o.type = 'triangle'; o.frequency.value = f;
     g.gain.setValueAtTime(.18, t);
     g.gain.exponentialRampToValueAtTime(.001, t + beats * .5);
-    o.connect(g).connect(audioCtx.destination);
+    o.connect(g).connect(boxVolume);
     o.start(t); o.stop(t + beats * .5);
     t += beats * .5;
   }
@@ -337,25 +351,49 @@ function musicBox() {
 function setPlayer(on) {
   playing = on;
   $('.player').classList.toggle('playing', on);
-  musicBtn.textContent = on ? '❚❚' : '▶';
-  musicBtn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
-  musicBtn.setAttribute('aria-pressed', on);
+  playBtn.disabled = on;
+  pauseBtn.disabled = !on;
 }
+const say = text => { $('#musicStatus').textContent = text; };
+
 async function startMusic() {
   if (playing) return;
   setPlayer(true);
+  say('');
   const AC = window.AudioContext || window.webkitAudioContext;
   const ctxNow = AC ? new AC() : null;   // created inside the tap so phones allow it
   audioCtx = ctxNow;
+  if (song.error) song.load();           // try again if the file failed earlier
   try { await song.play(); }
-  catch { if (playing && audioCtx === ctxNow && ctxNow) { await ctxNow.resume(); musicBox(); } }
+  catch {
+    if (!playing || audioCtx !== ctxNow) return;   // she pressed Pause meanwhile
+    if (!ctxNow) { stopMusic(); say('The song could not play.'); return; }
+    await ctxNow.resume();
+    if (!playing || audioCtx !== ctxNow) return;
+    boxVolume = ctxNow.createGain();
+    boxVolume.gain.value = volume.value / 100;
+    boxVolume.connect(ctxNow.destination);
+    musicBox();
+    say("Song file not available, so here's a music box 🎶");
+  }
 }
 function stopMusic() {
   setPlayer(false);
   song.pause(); clearTimeout(boxTimer);
   audioCtx?.close(); audioCtx = null;
+  say('');
 }
-musicBtn.onclick = () => playing ? stopMusic() : startMusic();
+playBtn.onclick = startMusic;
+pauseBtn.onclick = stopMusic;
+
+volume.oninput = () => {
+  song.volume = volume.value / 100;
+  if (audioCtx && boxVolume) boxVolume.gain.value = volume.value / 100;
+};
+song.volume = volume.value / 100;
+// iPhones do not let web pages change the volume, so hide the slider there
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (isIOS) { volume.hidden = true; $('#musicLabel').textContent = 'Use volume buttons 🔊'; $('.player').classList.add('ios'); }
 
 /* ========= Music choice on the first screen ========= */
 function musicChoice() { return document.querySelector('[name=music]:checked').value; }
@@ -364,12 +402,12 @@ document.querySelectorAll('[name=music]').forEach(radio => radio.onchange = () =
   $('#songFile').hidden = radio.value !== 'upload';
   $('#songError').textContent = '';
   $('.player').hidden = radio.value === 'none';
-  if (radio.value === 'default') song.src = 'music.mp3';
+  if (radio.value === 'default') song.src = SONG_PATH;
 });
 $('#songFile').onchange = e => {
   const file = e.target.files[0];
   if (!file) return;
-  const fail = () => { $('#songError').textContent = 'This song could not play here. Try another file.'; song.src = 'music.mp3'; };
+  const fail = () => { $('#songError').textContent = 'This song could not play here. Try another file.'; song.src = SONG_PATH; };
   $('#songError').textContent = '';
   if (file.size > 10 * 1024 * 1024) return fail();
   const url = URL.createObjectURL(file), test = new Audio();
@@ -377,3 +415,62 @@ $('#songFile').onchange = e => {
   test.onerror = fail;
   test.src = url;
 };
+
+/* ========= Countdown + time lock =========
+   This is a surprise gate, not security: anyone who reads the code can get past it.
+   Your own preview links:  ?preview  skips the lock,  ?preview=unlock  unlocks after 10 seconds. */
+const preview = new URLSearchParams(location.search).get('preview');
+const unlockAt = preview === 'unlock' ? Date.now() + 10000 : preview !== null ? 0 : BIRTHDAY;
+let countdownTimer;
+
+function paintCountdown(seconds) {
+  const values = { days: seconds / 86400, hours: seconds / 3600 % 24, minutes: seconds / 60 % 60, seconds: seconds % 60 };
+  document.querySelectorAll('[data-cd]').forEach(el => {
+    const text = String(Math.floor(values[el.dataset.cd])).padStart(2, '0');
+    if (el.textContent === text) return;
+    el.textContent = text;
+    el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');   // restart the animation
+  });
+}
+
+// Date.now() is the same everywhere in the world, so the visitor's time zone does not matter
+function tick() {
+  clearTimeout(countdownTimer);
+  const ms = unlockAt - Date.now();
+  if (ms <= 0) {
+    paintCountdown(0);
+    $('#countdown').hidden = true;
+    $('#birthdayNow').hidden = false;
+    if (document.body.classList.contains('gated')) unlock(!firstCheck);
+    return;
+  }
+  paintCountdown(Math.ceil(ms / 1000));
+  countdownTimer = setTimeout(tick, ms % 1000 || 1000);   // wake up exactly when the next second changes
+}
+
+function unlock(celebrate) {
+  const open = () => { document.body.classList.remove('gated'); $('#lock').hidden = true; };
+  if (!celebrate) return open();             // page opened after midnight: go straight in
+  $('#lock').classList.add('unlocking');     // padlock and gift open, then the screen fades
+  burst(innerWidth / 2, innerHeight * .4, 160);
+  setTimeout(() => {
+    open();
+    $('#unlockBanner').hidden = false;
+    $('#unlockBtn').focus();
+    burst(innerWidth / 2, innerHeight * .5, 180);
+    burst(innerWidth / 2, innerHeight * .6, 50, 'emoji');
+    firework();
+    const show = setInterval(() => {
+      firework();
+      burst(rand(0, innerWidth), innerHeight * .8, 6, 'emoji');
+    }, 700);
+    $('#unlockBtn').onclick = () => { clearInterval(show); $('#unlockBanner').hidden = true; };
+  }, 1800);
+}
+
+let firstCheck = true;
+tick();
+firstCheck = false;
+// Phones pause timers in the background, so check again as soon as she comes back
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+addEventListener('pageshow', tick);
