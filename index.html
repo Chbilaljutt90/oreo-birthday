@@ -8,19 +8,48 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gluten:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
-<body class="locked">
+<body class="locked gated">
 
   <!-- Floating hearts, butterflies and stars (filled by script.js) -->
   <div id="sky" aria-hidden="true"></div>
   <!-- Confetti and fireworks are drawn here -->
   <canvas id="fx" aria-hidden="true"></canvas>
 
+  <!-- ===== TIME LOCK: shown until 30 December 2026, 12:00 AM Pakistan time ===== -->
+  <section id="lock" aria-labelledby="lockTitle">
+    <div class="padlock" aria-hidden="true"><span class="shackle"></span><span class="body"></span></div>
+    <h1 id="lockTitle">Hey Oreo! 🍪❤️</h1>
+    <p class="hand">Someone has prepared something very special for you!</p>
+    <p>But patience, birthday girl!<br>Your surprise is waiting to be unlocked... 🎁</p>
+    <div class="countdown" role="timer" aria-label="Time until the surprise unlocks">
+      <div><b data-cd="days">--</b><span>Days</span></div>
+      <div><b data-cd="hours">--</b><span>Hours</span></div>
+      <div><b data-cd="minutes">--</b><span>Minutes</span></div>
+      <div><b data-cd="seconds">--</b><span>Seconds</span></div>
+    </div>
+    <div class="gift" aria-hidden="true"><div class="glow"></div><div class="lid"><span class="bow"></span></div><div class="box"></div></div>
+  </section>
+
+  <!-- ===== Shown once at the moment of unlocking ===== -->
+  <div id="unlockBanner" role="alertdialog" aria-labelledby="unlockText" hidden>
+    <p id="unlockText">SURPRISE OREEHA! IT'S YOUR BIRTHDAY! 🎂❤️</p>
+    <button class="btn" id="unlockBtn" type="button">See your surprise</button>
+  </div>
+
   <!-- ===== 1. WELCOME ===== -->
   <section id="welcome">
     <h1 class="welcome-title" data-bounce>Hey Oreo! 🍪💕</h1>
     <p class="welcome-sub">Someone has a little surprise for you...</p>
+    <!-- ===== COUNTDOWN (date is set in script.js) ===== -->
+    <div id="countdown" class="countdown" role="timer" aria-label="Time until Oreeha's birthday">
+      <div><b data-cd="days">00</b><span>Days</span></div>
+      <div><b data-cd="hours">00</b><span>Hours</span></div>
+      <div><b data-cd="minutes">00</b><span>Minutes</span></div>
+      <div><b data-cd="seconds">00</b><span>Seconds</span></div>
+    </div>
+    <p id="birthdayNow" role="status" hidden>IT'S OREEHA'S BIRTHDAY! 🎂❤️</p>
     <div class="gift" id="welcomeGift" aria-hidden="true">
       <div class="glow"></div>
       <div class="lid"><span class="bow"></span></div>
@@ -33,7 +62,7 @@
       <label><input type="radio" name="music" value="upload"> Upload your song</label>
       <label><input type="radio" name="music" value="none"> No music</label>
       <input type="file" id="songFile" accept=".mp3,audio/mpeg" aria-label="Choose an MP3" hidden>
-      <small>Starts when they tap the gift. MP3, up to 10 MB.</small>
+      <small>Tap ▶ to start the music. MP3, up to 10 MB.</small>
       <small id="songError" role="alert"></small>
     </fieldset>
   </section>
@@ -151,11 +180,17 @@
     </div>
   </div>
 
-  <!-- ===== MUSIC PLAYER: put your song next to this file as music.mp3 ===== -->
-  <div class="player">
-    <button id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">▶</button>
+  <!-- ===== MUSIC PLAYER: your song goes in music/birthday-music.mp3 ===== -->
+  <div class="player" role="group" aria-label="Birthday music">
+    <div class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♩</i><i>♬</i></div>
+    <p id="musicStatus" role="status"></p>
     <span id="musicLabel">Birthday music 🎵</span>
-    <audio id="song" src="music.mp3" loop preload="none"></audio>
+    <div class="controls">
+      <button id="playBtn" type="button" aria-label="Play music">▶</button>
+      <button id="pauseBtn" type="button" aria-label="Pause music" disabled>❚❚</button>
+      <input type="range" id="volume" min="0" max="100" value="70" aria-label="Volume">
+    </div>
+    <audio id="song" src="music/birthday-music.mp3" loop preload="none"></audio>
   </div>
 
   <!-- ===== PHOTO VIEWER ===== -->
@@ -167,6 +202,6 @@
   </div>
 
   <noscript><p style="padding:24px;text-align:center">Please turn on JavaScript to open your surprise, Oreo!</p></noscript>
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
