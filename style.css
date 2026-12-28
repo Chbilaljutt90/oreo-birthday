@@ -260,3 +260,6 @@ body.gated #sky{z-index:35}
 #unlockBanner{position:fixed;inset:0;z-index:38;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:24px;text-align:center;background:rgba(43,26,74,.93)}
 #unlockText{font-family:var(--display);font-size:clamp(2rem,8vw,4rem);line-height:1.3;color:var(--pink);max-width:14em;animation:pop .9s cubic-bezier(.3,1.6,.5,1)}
 @media (prefers-reduced-motion:reduce){.padlock{animation:none}}
+
+/* ===== Test mode ===== */
+#relockBtn{position:fixed;left:8px;top:8px;z-index:48;border:2px dashed var(--purple);border-radius:99px;background:#fff;color:var(--ink);padding:5px 12px;font-size:.75rem;font-weight:800}
