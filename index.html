@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gluten:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="locked gated">
 
@@ -19,6 +19,7 @@
 
   <!-- ===== TIME LOCK: shown until 30 December 2026, 12:00 AM Pakistan time ===== -->
   <section id="lock" aria-labelledby="lockTitle">
+    <button class="btn test-only" id="testBtn" type="button" hidden>🧪 Test: open the website</button>
     <div class="padlock" aria-hidden="true"><span class="shackle"></span><span class="body"></span></div>
     <h1 id="lockTitle">Hey Oreo! 🍪❤️</h1>
     <p class="hand">Someone has prepared something very special for you!</p>
@@ -31,6 +32,8 @@
     </div>
     <div class="gift" aria-hidden="true"><div class="glow"></div><div class="lid"><span class="bow"></span></div><div class="box"></div></div>
   </section>
+
+  <button class="test-only" id="relockBtn" type="button" hidden>🧪 Test mode: lock again</button>
 
   <!-- ===== Shown once at the moment of unlocking ===== -->
   <div id="unlockBanner" role="alertdialog" aria-labelledby="unlockText" hidden>
@@ -202,6 +205,6 @@
   </div>
 
   <noscript><p style="padding:24px;text-align:center">Please turn on JavaScript to open your surprise, Oreo!</p></noscript>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
